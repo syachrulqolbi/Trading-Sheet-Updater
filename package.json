@@ -1,8 +1,8 @@
 {
-  "name": "trading-sheet-updater",
+  "name": "financial-report-updater",
   "version": "1.0.0",
   "private": true,
-  "description": "Google Apps Script updater that writes Trading API market data into Google Sheets.",
+  "description": "Google Apps Script updater for syncing financial market API data into Google Sheets reports.",
   "scripts": {
     "login": "clasp login",
     "pull": "clasp pull",

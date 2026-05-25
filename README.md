@@ -1,4 +1,4 @@
-# Trading Sheet Updater
+# Financial Report Updater
 
 A professional Google Apps Script project that syncs cached market data from the Trading API into a Google Sheets trading workbook.
 
@@ -109,7 +109,7 @@ Last Updated
 ## Repository structure
 
 ```text
-trading-sheet-updater/
+financial-report-updater/
 ├── src/
 │   ├── Code.gs           # Public entry points and Google Sheets menu
 │   ├── Config.gs         # API URL, sheet GIDs, endpoints, and field config

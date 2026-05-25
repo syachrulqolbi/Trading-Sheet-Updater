@@ -1,6 +1,6 @@
 # Setup Guide
 
-This guide sets up the Trading Sheet Updater manually inside Google Sheets.
+This guide sets up the Financial Report Updater manually inside Google Sheets.
 
 ## 1. Open Google Sheet
 
@@ -40,7 +40,7 @@ Copy the matching code from the repo `src/` folder into each Apps Script file.
 Project name:
 
 ```text
-Trading Sheet Updater
+Financial Report Updater
 ```
 
 ## 5. Reload Google Sheet

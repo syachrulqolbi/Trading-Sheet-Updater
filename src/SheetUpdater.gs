@@ -60,26 +60,21 @@ function updateSheetFromTradingApi_(config) {
   const lastUpdatedCol = ensureColumn_(sheet, config.headerRow, config.lastUpdatedHeader);
 
   const lastRow = sheet.getLastRow();
-  const lastCol = sheet.getLastColumn();
 
   if (lastRow <= config.headerRow) {
     return;
   }
 
-  const dataRange = sheet.getRange(
-    config.headerRow + 1,
-    1,
-    lastRow - config.headerRow,
-    lastCol
-  );
-
-  const values = dataRange.getValues();
+  const symbolValues = sheet
+    .getRange(config.headerRow + 1, symbolCol, lastRow - config.headerRow, 1)
+    .getValues();
 
   let updatedCount = 0;
   let skippedCount = 0;
 
-  for (let r = 0; r < values.length; r++) {
-    const sheetSymbolRaw = values[r][symbolCol - 1];
+  for (let r = 0; r < symbolValues.length; r++) {
+    const sheetRow = config.headerRow + 1 + r;
+    const sheetSymbolRaw = symbolValues[r][0];
     const symbolCandidates = buildSheetSymbolCandidates_(sheetSymbolRaw);
 
     if (!symbolCandidates.length) {
@@ -108,22 +103,20 @@ function updateSheetFromTradingApi_(config) {
         const apiValue = apiRow[field];
 
         if (apiValue !== null && apiValue !== undefined && apiValue !== "") {
-          values[r][targetColumns[field] - 1] = apiValue;
+          sheet.getRange(sheetRow, targetColumns[field]).setValue(apiValue);
           rowChanged = true;
         }
       }
     });
 
     if (rowChanged && apiUpdatedAt) {
-      values[r][lastUpdatedCol - 1] = apiUpdatedAt;
+      sheet.getRange(sheetRow, lastUpdatedCol).setValue(apiUpdatedAt);
     }
 
     if (rowChanged) {
       updatedCount++;
     }
   }
-
-  dataRange.setValues(values);
 
   showToast_(
     config.name + " updated: " + updatedCount + " rows. Skipped: " + skippedCount,

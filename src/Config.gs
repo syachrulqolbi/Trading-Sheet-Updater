@@ -1,5 +1,5 @@
 /**
- * Trading Sheet Updater configuration.
+ * Financial Report Updater configuration.
  *
  * This script reads cached market data from the Trading API and writes only the
  * API-provided fields back into selected Google Sheet tabs.
